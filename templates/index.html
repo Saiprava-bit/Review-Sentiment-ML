@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h1>🎬 Movie Review Sentiment</h1>
+    <p>Enter a movie review and get instant sentiment prediction</p>
+
+    <form method="POST">
+        <textarea name="review" placeholder="Type your movie review here..." required></textarea>
+        <button type="submit">Analyze Sentiment</button>
+    </form>
+
+    {% if sentiment %}
+        <div class="result">
+            <strong>Sentiment:</strong> {{ sentiment }}
+            <div class="confidence">
+                Confidence: {{ confidence }}
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
